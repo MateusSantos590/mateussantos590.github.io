@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XRh5JS5vWgrOhbBQ3gDJrTK9GxeedwcJQIHxepdtMaI=' 'sha256-DW3BbJc/DfeC7TyD/gHeiAy5Tr/M4TgOP9AcswQrxQs='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XRh5JS5vWgrOhbBQ3gDJrTK9GxeedwcJQIHxepdtMaI=' 'sha256-wM8VNWCs4RrH99qcXG2AFL518ATC0SQjNNNZFkHQaq0='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mateus Telles | Suporte em TI e dados</title>
@@ -25,10 +25,14 @@
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}var c=navigator.connection,m=navigator.deviceMemory,h=navigator.hardwareConcurrency;if((c&&c.saveData)||(m&&m<=2)||(h&&h<=2))d.classList.add('lite')})();</script>
 <style>
 /* Decisões de design
-   Tema: técnico e minimalista, inspirado numa ficha de atendimento. Papel claro, tinta quase preta e um único laranja de sinalização.
+   Tema: técnico e editorial, inspirado numa ficha de atendimento. Papel claro, tinta quase preta e um único laranja de sinalização.
+   Ritmo: páginas claras com duas faixas escuras (caso real e contato) que funcionam como capítulo e fechamento.
+     As faixas reaproveitam os mesmos tokens, redefinidos dentro de .band, então todo componente funciona nelas sem CSS extra.
    Tipografia: IBM Plex Sans (texto e títulos) + IBM Plex Mono (dados, números e rótulos curtos).
-   Assinatura: ficha de resumo no topo e o método de atendimento interativo em cinco passos.
+   Assinatura: crachá com foto no topo, caso real com antes e depois medidos, e o método de atendimento interativo.
+   Material: só conteúdo real (foto, print do app, trecho de um guia publicado, números do case). Nada inventado.
    Movimento: só transform, translate, scale e opacity; título entra palavra por palavra; blocos revelam ao rolar e listas entram em cascata.
+   O crachá entra pendurado pelo topo e assenta; a barra do Wi-Fi cresce ao aparecer.
    Rolagem: topo com profundidade (texto sobe, ficha desce mais devagar) e foto que assenta, via animation-timeline no CSS, fora da thread principal.
    Sem efeito contínuo; tudo desligado no modo .lite e com prefers-reduced-motion. Tudo visível sem JavaScript.
    Desempenho: fontes locais; efeitos contínuos só com transform (camada na GPU); escritas de JS no máximo uma por quadro, até 60 fps;
@@ -50,6 +54,8 @@
   --check-blur-dur:500ms;--check-blur-from:3px;--check-path-dur:500ms;--check-path-delay:80ms;
   --check-ease-out:cubic-bezier(.22,1,.36,1);--check-ease-opacity:cubic-bezier(.22,1,.36,1);--check-ease-rotate:cubic-bezier(.22,1,.36,1);
   --check-ease-bob:cubic-bezier(.34,1.35,.64,1);--check-ease-path:cubic-bezier(.22,1,.36,1);
+  --grid:rgba(24,24,27,.055);--shadow-lg:0 2px 4px rgba(24,24,27,.04),0 32px 64px -28px rgba(24,24,27,.32);
+  --band:#141416;--band-2:#1c1c1f;--band-ink:#f4f4f5;--band-muted:#a1a1aa;--band-line:#2a2a2e;--band-line-strong:#45454b;--band-accent:#fb923c;--band-accent-soft:#2b1a0e;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
@@ -57,13 +63,25 @@
     --bg:#111113;--surface:#18181b;--ink:#f4f4f5;--muted:#a1a1aa;--line:#27272a;--line-strong:#3f3f46;
     --accent:#fb923c;--accent-soft:#2b1a0e;--on-ink:#111113;--spot:rgba(251,146,60,.10);
     --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -16px rgba(0,0,0,.7);color-scheme:dark;
+    --grid:rgba(255,255,255,.045);--shadow-lg:0 2px 4px rgba(0,0,0,.3),0 32px 64px -28px rgba(0,0,0,.8);
+    --band:#1a1a1d;--band-2:#222226;--band-line:#2f2f34;--band-line-strong:#4a4a51;
   }
 }
 :root[data-theme="dark"]{
   --bg:#111113;--surface:#18181b;--ink:#f4f4f5;--muted:#a1a1aa;--line:#27272a;--line-strong:#3f3f46;
   --accent:#fb923c;--accent-soft:#2b1a0e;--on-ink:#111113;--spot:rgba(251,146,60,.10);
   --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -16px rgba(0,0,0,.7);color-scheme:dark;
+  --grid:rgba(255,255,255,.045);--shadow-lg:0 2px 4px rgba(0,0,0,.3),0 32px 64px -28px rgba(0,0,0,.8);
+  --band:#1a1a1d;--band-2:#222226;--band-line:#2f2f34;--band-line-strong:#4a4a51;
 }
+/* Faixa escura: os mesmos tokens, redefinidos. Tudo dentro dela herda as cores certas. */
+.band{
+  --bg:var(--band);--surface:var(--band-2);--ink:var(--band-ink);--muted:var(--band-muted);--line:var(--band-line);--line-strong:var(--band-line-strong);
+  --accent:var(--band-accent);--accent-soft:var(--band-accent-soft);--on-ink:var(--band);--spot:rgba(251,146,60,.10);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -16px rgba(0,0,0,.7);
+  background:var(--bg);color:var(--ink);color-scheme:dark
+}
+.band ::selection{background:var(--accent-soft);color:var(--ink)}
 
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -100,10 +118,14 @@ svg{flex:none}
 .tool [data-l]{color:var(--muted)}
 html[lang^="pt"] .tool [data-l="pt"],html[lang^="en"] .tool [data-l="en"]{color:var(--ink)}
 
+.nav-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-sm);background:var(--ink);color:var(--on-ink);font-weight:500;font-size:15px;text-decoration:none;transition:background-color .2s,transform .3s var(--ease)}
+.nav-cta:hover{background:color-mix(in srgb,var(--ink) 85%,var(--bg))}
+.nav-cta:active{transform:scale(.98)}
+
 /* Topo */
-.hero{padding:clamp(56px,9vw,120px) 0 clamp(64px,9vw,112px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center}
-.status{margin-bottom:28px;color:var(--accent);font:500 14px/1.5 var(--font-mono)}
+.hero{position:relative;isolation:isolate;padding:clamp(40px,6vw,80px) 0 0}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px;background-position:center -1px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 72% 38%,#000 20%,transparent 72%);mask-image:radial-gradient(ellipse 60% 70% at 72% 38%,#000 20%,transparent 72%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
 h1{min-width:0;font-size:clamp(44px,6.6vw,92px);line-height:1.02;letter-spacing:-.04em;font-weight:500;overflow-wrap:break-word;text-wrap:balance}
 .lede{max-width:32em;margin-top:28px;color:var(--muted);font-size:clamp(17px,1.4vw,20px)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
@@ -114,15 +136,71 @@ h1{min-width:0;font-size:clamp(44px,6.6vw,92px);line-height:1.02;letter-spacing:
 .btn-primary{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
 .btn-primary:hover{background:color-mix(in srgb,var(--ink) 85%,var(--bg))}
 .btn-primary:hover svg{transform:translateY(2px)}
-.ticket{contain:layout paint;padding:4px 24px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
-.ticket-head{padding:16px 0;border-bottom:1px dashed var(--line-strong);color:var(--muted);font:500 14px var(--font-mono)}
-.ticket dl>div{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+/* Crachá: pendurado pelo topo, levemente inclinado; endireita quando o mouse passa */
+.ticket{position:relative;max-width:440px;margin-left:auto;padding:36px 24px 10px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow-lg);transform-origin:50% 0;rotate:1.4deg;transition:rotate .8s var(--ease)}
+.ticket::before{content:"";position:absolute;left:50%;top:14px;width:56px;height:8px;margin-left:-28px;border:1px solid var(--line-strong);border-radius:99px;background:var(--bg)}
+@media (hover:hover) and (pointer:fine){.ticket:hover{rotate:0deg}}
+.ticket-id{display:grid;grid-template-columns:minmax(0,148px) minmax(0,1fr);gap:20px;align-items:end;padding-bottom:20px;border-bottom:1px dashed var(--line-strong)}
+.ticket-photo{position:relative;aspect-ratio:4/5;overflow:clip;border-radius:10px;background:var(--accent-soft)}
+.ticket-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.ticket-photo .photo-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:44px}
+.ticket-name{font-size:22px;line-height:1.2;letter-spacing:-.015em;font-weight:600;text-wrap:balance}
+.ticket-role{margin-top:6px;color:var(--muted);font-size:15px;line-height:1.45}
+.ticket-mark{display:inline-grid;place-items:center;width:28px;height:28px;margin-bottom:14px;border-radius:7px;background:var(--ink);color:var(--on-ink);font:500 12px var(--font-mono)}
+.ticket dl>div{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
 .ticket dl>div:last-child{border-bottom:0}
 .ticket dt{color:var(--muted);font:400 14px/1.7 var(--font-mono)}
-.ticket dd{font-weight:500;font-size:16px}
+.ticket dd{font-weight:500;font-size:15px;line-height:1.55}
 .ticket .hl{color:var(--accent)}
 #clock-row{display:none}
 .js #clock-row{display:grid}
+
+/* Números reais, logo abaixo do topo */
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(56px,7vw,96px);border-top:1px solid var(--line)}
+.proof li{padding:24px 24px 32px 0}
+.proof li+li{padding-left:24px;border-left:1px solid var(--line)}
+.proof b{display:block;font:500 clamp(34px,3.6vw,52px)/1 var(--font-mono);letter-spacing:-.04em}
+.proof b small{margin-left:4px;color:var(--muted);font-size:.5em;letter-spacing:0}
+.proof span{display:block;max-width:15em;margin-top:12px;color:var(--muted);font-size:15px;line-height:1.5}
+
+/* Caso real (faixa escura) */
+.band-section{padding:clamp(80px,10vw,136px) 0}
+.case-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(48px,6vw,80px)}
+.case-head p{color:var(--muted);font-size:18px}
+.case-head .case-sub{max-width:30em}
+.metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.metric{display:flex;flex-direction:column;gap:18px;padding:clamp(24px,3vw,36px);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.metric-wide{grid-column:span 4}
+.metric-side{grid-column:span 2}
+.metric-third{grid-column:span 3}
+.metric h3{font-size:18px;line-height:1.35;font-weight:500}
+.metric p{color:var(--muted);font-size:15px}
+.metric .big{font:500 clamp(48px,5.4vw,76px)/1 var(--font-mono);letter-spacing:-.05em}
+.metric .big small{margin-left:10px;color:var(--muted);font-size:.36em;letter-spacing:0}
+.bars{display:grid;gap:14px;margin-top:auto}
+.bar{display:grid;grid-template-columns:minmax(0,5em) minmax(0,1fr) minmax(0,5.5em);gap:16px;align-items:center;font:400 14px var(--font-mono);color:var(--muted)}
+.bar i{display:block;height:28px;width:calc(var(--v) * 100%);min-width:8px;border-radius:4px;background:var(--line-strong);transform-origin:0 50%}
+.bar.after i{background:var(--accent)}
+.bar b{color:var(--ink);font-weight:500;text-align:right;white-space:nowrap}
+.devices{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-top:auto}
+.devices span{aspect-ratio:1;border:1.5px solid var(--line-strong);border-radius:5px}
+.devices .known{background:var(--ink);border-color:var(--ink)}
+.devices .ex{background:var(--accent);border-color:var(--accent)}
+.devices .unk{border-color:var(--accent);border-style:dashed}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border:1.5px solid var(--line-strong);border-radius:3px}
+.legend .known{background:var(--ink);border-color:var(--ink)}
+.legend .ex{background:var(--accent);border-color:var(--accent)}
+.legend .unk{border-color:var(--accent);border-style:dashed}
+.fixes{margin-top:clamp(48px,6vw,72px);border-top:1px solid var(--line)}
+.fixes-h{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.25fr);gap:24px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px}
+.fixes li{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.fixes .n{color:var(--accent);font:500 14px var(--font-mono)}
+.fixes b{font-weight:500;font-size:17px}
+.fixes span{color:var(--muted);font-size:16px}
+.case-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;margin-top:40px}
+.case-foot p{color:var(--muted);font-size:15px}
 
 /* Seções */
 .section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
@@ -131,7 +209,6 @@ h2{min-width:0;font-size:clamp(34px,4.4vw,58px);line-height:1.06;letter-spacing:
 .section-head p{max-width:30em;color:var(--muted)}
 
 /* Projetos */
-.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .card{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:14px;padding:28px;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);contain:layout paint;transition:transform .45s var(--ease),border-color .25s}
 .spot{position:absolute;left:0;top:0;z-index:-1;width:600px;height:600px;margin:-300px 0 0 -300px;border-radius:50%;background:radial-gradient(closest-side,var(--spot),transparent);opacity:0;pointer-events:none;will-change:transform;transition:opacity .35s}
 .card:hover{border-color:var(--line-strong)}
@@ -151,15 +228,48 @@ h2{min-width:0;font-size:clamp(34px,4.4vw,58px);line-height:1.06;letter-spacing:
 .card-cta{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:15px}
 .card-cta svg{width:16px;height:16px;transition:transform .35s var(--ease)}
 .card:hover .card-cta svg{transform:translate(2px,-2px)}
-.projects>.card:nth-child(5){grid-column:1/-1}
-.card-feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);padding:clamp(28px,4vw,44px)}
-.card-feat>div{display:flex;flex-direction:column;gap:14px}
-.card-feat h3{font-size:clamp(28px,3vw,40px);line-height:1.12;letter-spacing:-.025em}
-.flow{display:flex;flex-direction:column;justify-content:center}
-.flow li{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr);gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);transition:transform .45s var(--ease)}
-.flow li:last-child{border-bottom:1px solid var(--line)}
-.flow b{color:var(--accent);font:500 15px var(--font-mono)}
-.flow span{color:var(--muted)}
+/* Projetos em destaque: texto ao lado do material real (trecho do guia, print do app) */
+.work{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center;padding:clamp(40px,5vw,64px) 0;border-top:1px solid var(--line)}
+.work:first-of-type{border-top:0;padding-top:0}
+.work-rev .work-text{order:2}
+.work-text{display:flex;flex-direction:column;gap:16px}
+.work-text .card-meta{justify-content:flex-start;gap:16px}
+.work-text h3{font-size:clamp(30px,3.2vw,44px);line-height:1.1;letter-spacing:-.03em;font-weight:500;text-wrap:balance}
+.work-text h3 a{text-decoration:none}
+.work-text h3 a:hover{text-decoration:underline;text-decoration-thickness:1.5px}
+.work-text p{color:var(--muted)}
+.work-text .demo{color:var(--ink);font-size:16px}
+.work-text .tags{margin:4px 0 0;padding:0}
+.work-links{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:8px}
+.work-visual{min-width:0}
+/* Trecho real do guia KB-08, como documento */
+.doc{padding:clamp(24px,3vw,36px);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-lg)}
+.doc-path{display:flex;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line);color:var(--muted);font:400 13px var(--font-mono)}
+.doc-title{margin-top:20px;font-size:clamp(20px,2vw,24px);line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.doc-meta{margin-top:6px;color:var(--muted);font-size:14px}
+.doc-quote{margin-top:18px;padding:14px 16px;border-left:3px solid var(--accent);border-radius:0 6px 6px 0;background:var(--accent-soft);font-size:15px;line-height:1.55}
+.doc-quote code{font-size:.9em}
+.doc-steps{margin-top:18px;counter-reset:s}
+.doc-steps li{display:grid;grid-template-columns:minmax(0,4.5em) minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.doc-steps li::before{counter-increment:s;content:"Passo " counter(s);color:var(--accent);font:500 13px/1.9 var(--font-mono)}
+.doc-warn{display:flex;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line-strong);color:var(--muted);font-size:14px}
+.doc-warn svg{width:18px;height:18px;margin-top:2px;color:var(--accent)}
+/* Print real do app */
+.shot{position:relative;overflow:clip;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-lg)}
+.shot img{width:100%;height:auto;transition:transform .8s var(--ease)}
+@media (hover:hover) and (pointer:fine){.work:hover .shot img{transform:scale(1.02)}}
+/* Outros projetos: índice em linhas */
+.others{margin-top:clamp(40px,5vw,64px)}
+.others-h{padding-bottom:14px;color:var(--muted);font-size:15px}
+.index{border-top:1px solid var(--line)}
+.idx{display:grid;grid-template-columns:minmax(0,3em) minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,.8fr) 20px;gap:24px;align-items:center;min-height:84px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background-color .25s}
+.idx .num{color:var(--accent);font:500 14px var(--font-mono)}
+.idx-name{font-size:20px;line-height:1.3;letter-spacing:-.01em;font-weight:500}
+.idx-desc{color:var(--muted);font-size:15px}
+.idx-stack{color:var(--muted);font:400 13px var(--font-mono)}
+.idx svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.idx:hover svg{transform:translate(3px,-3px);color:var(--accent)}
+.idx:hover .idx-name{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
 .more{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:28px;font-weight:500}
 .more svg{width:16px;height:16px}
 
@@ -186,12 +296,9 @@ h2{min-width:0;font-size:clamp(34px,4.4vw,58px);line-height:1.06;letter-spacing:
 .panel-bar span.on{background:var(--accent)}
 
 /* Sobre */
-.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
-.photo{position:relative;display:grid;place-items:center;aspect-ratio:4/5;overflow:clip;border:1px solid var(--line);border-radius:var(--radius);background:var(--accent-soft)}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
 .photo-fallback{color:var(--accent);font:500 clamp(72px,10vw,140px)/1 var(--font-mono);letter-spacing:-.06em}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.about-text h2{margin-bottom:28px}
-.about-text>p{color:var(--muted);font-size:clamp(18px,1.6vw,21px);line-height:1.55}
+.about-text>p{color:var(--muted);font-size:clamp(19px,1.7vw,23px);line-height:1.55}
 .about-text>p:first-of-type{color:var(--ink)}
 .about-text>p+p{margin-top:20px}
 
@@ -208,9 +315,10 @@ h2{min-width:0;font-size:clamp(34px,4.4vw,58px);line-height:1.06;letter-spacing:
 .skill h4{margin:0 0 12px;font-size:18px;font-weight:600}
 .skill .tags{margin:0;padding:0}
 
-/* Contato */
+/* Contato (faixa escura de fechamento) */
 .contact{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:end}
-.contact h2{font-size:clamp(46px,7.4vw,108px);line-height:.98;letter-spacing:-.05em}
+.contact h2{font-size:clamp(52px,8.4vw,128px);line-height:.95;letter-spacing:-.055em}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .contact-intro p{max-width:28em;margin-top:24px;color:var(--muted);font-size:18px}
 .contact-list{border-top:1px solid var(--line)}
 .row{display:flex;align-items:center;gap:16px;min-height:76px;border-bottom:1px solid var(--line)}
@@ -226,7 +334,7 @@ h2{min-width:0;font-size:clamp(34px,4.4vw,58px);line-height:1.06;letter-spacing:
 .copy svg{width:16px;height:16px}
 .toast{position:fixed;left:50%;bottom:24px;z-index:40;max-width:calc(100% - 32px);padding:12px 18px;border-radius:var(--radius-sm);background:var(--ink);color:var(--on-ink);font:500 15px var(--font-sans);box-shadow:var(--shadow);opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .3s,transform .45s var(--ease)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:28px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+.footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:28px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
 .footer a{display:inline-flex;align-items:center;min-height:44px}
 
 /* Certificados */
@@ -291,15 +399,21 @@ html:has(.modal[open]){overflow:hidden}
 
 /* Responsivo */
 @media (max-width:960px){
-  .hero-grid,.method,.about,.journey,.contact,.card-feat{grid-template-columns:minmax(0,1fr)}
-  .projects{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .projects>.card:nth-child(5){grid-column:auto}
+  .hero-grid,.method,.about,.journey,.contact,.work,.case-head{grid-template-columns:minmax(0,1fr)}
+  .work-rev .work-text{order:0}
+  .work-visual{max-width:640px}
+  .ticket{margin-left:0;rotate:-1deg}
+  .proof{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proof li:nth-child(3){padding-left:0;border-left:0}
+  .proof li:nth-child(n+3){border-top:1px solid var(--line)}
+  .metric-wide,.metric-side,.metric-third{grid-column:1/-1}
+  .idx{grid-template-columns:minmax(0,2.5em) minmax(0,1fr) 20px;gap:4px 16px}
+  .idx-desc,.idx-stack{grid-column:2}
+  .idx svg{grid-column:3;grid-row:1}
   .certs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cert{grid-column:span 1}
   .cert-feat{grid-column:1/-1}
   .section-head{grid-template-columns:minmax(0,1fr);align-items:start}
-  .photo{max-width:360px;aspect-ratio:1/1}
-  .ticket{max-width:560px}
 }
 @media (max-width:800px){
   .js .panel{display:none}
@@ -314,21 +428,35 @@ html:has(.modal[open]){overflow:hidden}
   .links a::after{left:8px;right:8px}
   .links{overflow-x:auto;scrollbar-width:none}
   .links::-webkit-scrollbar{display:none}
-  .projects,.certs{grid-template-columns:minmax(0,1fr)}
+  .certs{grid-template-columns:minmax(0,1fr)}
+  .fixes-h{display:none}
+  .fixes li{grid-template-columns:minmax(0,2.5em) minmax(0,1fr);gap:4px 12px}
+  .fixes li span:not(.n){grid-column:2}
+  .bar{grid-template-columns:minmax(0,4.2em) minmax(0,1fr);gap:4px 12px}
+  .bar b{grid-column:2;grid-row:1;text-align:left}
+  .bar i{grid-column:2}
+  .ticket-id{grid-template-columns:minmax(0,112px) minmax(0,1fr);gap:16px}
+  .ticket{padding:32px 18px 8px}
   .cert,.cert-feat{grid-column:auto}
   .modal-facts{grid-template-columns:minmax(0,1fr)}
   .modal-facts>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:12px 0}
   .modal-facts>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
   .card{padding:24px}
   .timeline li,.ticket dl>div{grid-template-columns:minmax(0,1fr);gap:2px}
-  .flow li{grid-template-columns:minmax(0,1fr);gap:2px}
   .step p{padding-left:0}
   .row{flex-wrap:wrap;gap:0 12px;padding-bottom:12px}
   .row-link{flex-basis:100%;padding-bottom:6px}
 }
 @media (max-width:420px){
+  .proof{grid-template-columns:minmax(0,1fr)}
+  .proof li,.proof li+li{padding:20px 0 22px;border-left:0}
+  .proof li+li{border-top:1px solid var(--line)}
+  .nav-cta{padding:0 12px}
   .links a{padding:0 5px;font-size:14px}
   .links a::after{left:5px;right:5px}
+}
+@media (max-width:379px){
+  .brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
 @media (max-width:359px){
   .links a{padding:0 3px}
@@ -381,12 +509,15 @@ html:has(.modal[open]){overflow:hidden}
 @keyframes drift-up{to{translate:0 -56px;opacity:.3}}
 @keyframes drift-down{to{translate:0 40px}}
 @keyframes settle{from{scale:1.12}to{scale:1}}
+@keyframes hang{0%{opacity:0;transform:translateY(-48px) rotate(-7deg)}45%{opacity:1;transform:translateY(0) rotate(3deg)}70%{transform:rotate(-1deg)}100%{transform:none}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:none}}
 @media (prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
-  .hero .status,.hero .lede,.hero .actions,.ticket{animation:rise .9s var(--ease) backwards}
+  .hero .lede,.hero .actions,.proof{animation:rise .9s var(--ease) backwards}
   .hero .lede{animation-delay:.45s}
   .hero .actions{animation-delay:.55s}
-  .ticket{animation-delay:.7s}
+  .proof{animation-delay:.85s}
+  .ticket{animation:hang 1.4s var(--ease) .5s backwards}
   .js h1:not(.split){opacity:0;animation:show 0s 1.2s forwards}
   @supports (animation-timeline:scroll()){.progress{animation:grow linear both;animation-timeline:scroll(root)}}
   h1.split .w{display:inline-block;animation:word .8s var(--ease) backwards;animation-delay:calc(var(--i) * 70ms + 120ms)}
@@ -399,19 +530,19 @@ html:has(.modal[open]){overflow:hidden}
   @supports (animation-timeline:scroll()){
     html:not(.lite) .hero-grid>div:first-child{animation:drift-up linear both;animation-timeline:scroll(root);animation-range:0 85vh}
     @media (min-width:961px){
-      html:not(.lite) .ticket{animation:rise .9s var(--ease) .7s backwards,drift-down linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 85vh}
+      html:not(.lite) .ticket{animation:hang 1.4s var(--ease) .5s backwards,drift-down linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 85vh}
     }
   }
+  .motion .bars:not(.in) i{transform:scaleX(0)}
+  .motion .bars.in i{animation:fill 1.1s var(--ease) backwards}
+  .motion .bars.in .after i{animation-delay:.25s;animation-duration:1.6s}
   @supports (animation-timeline:view()){
-    html:not(.lite) .photo img{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+    html:not(.lite) .shot img{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
   }
   .modal[open]{animation:rise .5s var(--ease)}
   .modal[open]::backdrop{animation:show .3s backwards;opacity:0;animation-fill-mode:forwards}
   @media (hover:hover) and (pointer:fine){
     .card:hover{transform:translateY(-2px)}
-    .card-feat:hover .flow li{transform:translateX(6px)}
-    .card-feat:hover .flow li:nth-child(2){transition-delay:50ms}
-    .card-feat:hover .flow li:nth-child(3){transition-delay:100ms}
   }
 }
 @media (prefers-reduced-motion:reduce){
@@ -425,45 +556,113 @@ html:has(.modal[open]){overflow:hidden}
 
 <header class="header">
   <nav class="nav wrap" aria-label="Principal" data-i18n-label="a.nav">
-    <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">mt</span>Mateus Telles</a>
+    <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">mt</span><span class="brand-name">Mateus Telles</span></a>
     <div class="links">
+      <a href="#caso" data-i18n="nav.case">Caso real</a>
       <a href="#projetos" data-i18n="nav.projects">Projetos</a>
       <a href="#metodo" data-i18n="nav.method">Método</a>
       <a href="#sobre" data-i18n="nav.about">Sobre</a>
       <a href="#certificados" data-i18n="nav.certs">Certificados</a>
-      <a href="#contato" data-i18n="nav.contact">Contato</a>
     </div>
     <div class="tools">
       <button class="tool" id="lang" type="button" aria-label="Mudar idioma para inglês" data-i18n-label="a.lang"><span data-l="pt">PT</span><span data-l="en">EN</span></button>
       <button class="tool" id="theme" type="button" aria-label="Tema escuro" aria-pressed="false" data-i18n-label="a.theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <a class="nav-cta" href="#contato" data-i18n="nav.contact">Contato</a>
     </div>
   </nav>
 </header>
 
 <main id="conteudo">
-  <section id="inicio" class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-grid">
+  <section id="inicio" class="hero" aria-labelledby="hero-title">
+    <div class="hero-grid wrap">
       <div>
-        <p class="status" data-i18n="hero.status">Disponível para estágio e júnior em São Paulo</p>
         <h1 id="hero-title" data-i18n="hero.title">Suporte em TI com olhar de dados.</h1>
-        <p class="lede" data-i18n="hero.lede">Sou Mateus, estudante de ADS que resolve problemas e documenta cada solução.</p>
+        <p class="lede" data-i18n="hero.lede">Sou Mateus, estudante de ADS em São Paulo. Resolvo o problema, provo que resolveu e documento a solução.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#projetos"><span data-i18n="hero.cta">Ver projetos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <a class="btn btn-primary" href="#caso"><span data-i18n="hero.cta">Ver o caso real</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
           <a class="btn" href="#contato" data-i18n="hero.talk">Falar comigo</a>
           <a class="btn" id="cv" href="curriculo.pdf" download="Curriculo_Mateus_Santos_Telles.pdf" hidden><span data-i18n="hero.cv">Baixar currículo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
         </div>
       </div>
       <aside class="ticket" aria-labelledby="ticket-title">
-        <p class="ticket-head" id="ticket-title" data-i18n="t.head">Resumo rápido</p>
+        <div class="ticket-id">
+          <figure class="ticket-photo">
+            <span class="photo-fallback" aria-hidden="true">mt</span>
+            <img src="foto.jpg" alt="Mateus Telles" width="880" height="1100" fetchpriority="high" decoding="async">
+          </figure>
+          <div>
+            <span class="ticket-mark" aria-hidden="true">mt</span>
+            <p class="ticket-name" id="ticket-title">Mateus Santos Telles</p>
+            <p class="ticket-role" data-i18n="t.role">Suporte em TI, Help Desk N1, dados e BI</p>
+          </div>
+        </div>
         <dl>
-          <div><dt data-i18n="t.focus">Foco</dt><dd class="hl" data-i18n="t.focusv">Suporte de TI, Help Desk N1</dd></div>
-          <div><dt data-i18n="t.also">Também</dt><dd data-i18n="t.alsov">Dados e BI</dd></div>
-          <div><dt data-i18n="t.seek">Busco</dt><dd data-i18n="t.seekv">Estágio ou júnior, presencial, híbrido ou remoto</dd></div>
+          <div><dt data-i18n="t.status">Status</dt><dd class="hl" data-i18n="t.statusv">Disponível para estágio e júnior</dd></div>
+          <div><dt data-i18n="t.seek">Formato</dt><dd data-i18n="t.seekv">Presencial, híbrido ou remoto</dd></div>
           <div><dt data-i18n="t.loc">Local</dt><dd data-i18n="t.locv">São Paulo, SP</dd></div>
           <div><dt data-i18n="t.edu">Formação</dt><dd data-i18n="t.eduv">ADS na UNG, conclusão em 2027</dd></div>
           <div id="clock-row"><dt data-i18n="t.time">Horário em SP</dt><dd id="clock"></dd></div>
         </dl>
       </aside>
+    </div>
+    <ul class="proof wrap">
+      <li><b>7/7</b><span data-i18n="pr.1">problemas resolvidos e testados num caso real</span></li>
+      <li><b>32</b><span data-i18n="pr.2">guias de troubleshooting publicados no GitHub</span></li>
+      <li><b>158<small>h</small></b><span data-i18n="pr.3">de cursos com certificado verificável</span></li>
+      <li><b>5</b><span data-i18n="pr.4">pequenos negócios atendidos como freelancer</span></li>
+    </ul>
+  </section>
+
+  <section id="caso" class="band band-section" aria-labelledby="caso-title">
+    <div class="wrap">
+      <div class="case-head reveal">
+        <h2 id="caso-title" data-i18n="k.title">Uma barbearia, sete falhas, sete provas.</h2>
+        <p class="case-sub" data-i18n="k.sub">Auditoria de TI real num negócio de 4 pessoas, nenhuma de TI. Foram 2 visitas e 10 horas, e cada correção foi testada na frente do dono. Cliente anônimo, com publicação autorizada por escrito.</p>
+      </div>
+      <div class="metrics">
+        <figure class="metric metric-wide reveal">
+          <h3 data-i18n="k.m1">Velocidade da internet no fundo da loja</h3>
+          <div class="bars" role="img" aria-label="Antes: 6 Mbps. Depois: 52 Mbps." data-i18n-label="k.m1a">
+            <div class="bar" style="--v:.115"><span data-i18n="k.before">Antes</span><i></i><b>6 Mbps</b></div>
+            <div class="bar after" style="--v:1"><span data-i18n="k.after">Depois</span><i></i><b>52 Mbps</b></div>
+          </div>
+          <p data-i18n="k.m1p">Roteador em lugar melhor, canal ajustado e três redes separadas: equipe, câmeras e clientes. Medido de novo nos mesmos 4 pontos, com o mesmo aparelho e no mesmo horário.</p>
+        </figure>
+        <figure class="metric metric-side reveal" style="--d:80ms">
+          <h3 data-i18n="k.m2">Arquivo apagado e recuperado</h3>
+          <p class="big">3<small>min</small></p>
+          <p data-i18n="k.m2p">Antes não existia nenhuma cópia. Agora há cópia diária na nuvem e semanal num pendrive desconectado.</p>
+        </figure>
+        <figure class="metric metric-third reveal">
+          <h3 data-i18n="k.m3">O dono citou 3 aparelhos na rede. A varredura achou 9.</h3>
+          <div class="devices" aria-hidden="true"><span class="known"></span><span class="known"></span><span class="known"></span><span></span><span></span><span></span><span class="ex"></span><span class="ex"></span><span class="unk"></span></div>
+          <p class="legend"><span><i class="known"></i><span data-i18n="k.l1">citados pelo dono</span></span><span><i></i><span data-i18n="k.l2">não citados</span></span><span><i class="ex"></i><span data-i18n="k.l3">de ex-funcionários</span></span><span><i class="unk"></i><span data-i18n="k.l4">sem dono conhecido</span></span></p>
+        </figure>
+        <figure class="metric metric-third reveal" style="--d:80ms">
+          <h3 data-i18n="k.m4">Contas críticas com verificação em duas etapas</h3>
+          <p class="big">6<small data-i18n="k.of6">de 6</small></p>
+          <p data-i18n="k.m4p">Antes, as 6 usavam a mesma senha e nenhuma pedia código. Ex-funcionários perderam o acesso.</p>
+        </figure>
+      </div>
+      <div class="fixes reveal">
+        <p class="fixes-h" aria-hidden="true"><span></span><span data-i18n="k.hp">Problema</span><span data-i18n="k.hv">Prova de que resolveu</span></p>
+        <ol class="stagger">
+          <li><span class="n">01</span><b data-i18n="k1.t">Aparelhos desconhecidos na rede</b><span data-i18n="k1.p">Nova varredura 7 dias depois, sem nenhum aparelho desconhecido.</span></li>
+          <li><span class="n">02</span><b data-i18n="k2.t">Wi-Fi fraco e sem separação</b><span data-i18n="k2.p">De 6 para 52 Mbps no fundo da loja, e a rede de clientes não alcança mais o notebook.</span></li>
+          <li><span class="n">03</span><b data-i18n="k3.t">Nenhuma cópia dos dados</b><span data-i18n="k3.p">Arquivo apagado na frente do dono e recuperado em 3 minutos.</span></li>
+          <li><span class="n">04</span><b data-i18n="k4.t">Mesma senha em tudo</b><span data-i18n="k4.p">As 6 contas pedem o código do celular, e nenhum ex-funcionário tem acesso.</span></li>
+          <li><span class="n">05</span><b data-i18n="k5.t">Antivírus parado havia mais de 90 dias</b><span data-i18n="k5.p">Atualizado, e a varredura completa não encontrou ameaças.</span></li>
+          <li><span class="n">06</span><b data-i18n="k6.t">Roteador com senha de fábrica</b><span data-i18n="k6.p">A senha da etiqueta é recusada e nenhuma porta responde de fora.</span></li>
+          <li><span class="n">07</span><b data-i18n="k7.t">Câmeras abertas para a internet</b><span data-i18n="k7.p">Acesso pelo 4G, de fora da loja, bloqueado.</span></li>
+        </ol>
+      </div>
+      <div class="case-foot reveal">
+        <p data-i18n="k.ref">Referências: CIS Controls v8 (IG1) e NIST CSF 2.0.</p>
+        <div class="work-links">
+          <a class="btn btn-primary" href="https://mateussantos590.github.io/base-troubleshooting/casos-reais/auditoria-barbearia/" target="_blank" rel="noopener noreferrer"><span data-i18n="k.read">Ler o case completo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn" href="https://github.com/MateusSantos590/base-troubleshooting/tree/main/casos-reais/auditoria-barbearia" target="_blank" rel="noopener noreferrer"><span data-i18n="k.docs">Documentos no GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -472,54 +671,62 @@ html:has(.modal[open]){overflow:hidden}
       <h2 id="projetos-title" data-i18n="p.title">Projetos que mostram como eu penso.</h2>
       <p data-i18n="p.sub">Do diagnóstico de problemas à análise de dados, com código e documentação abertos no GitHub.</p>
     </div>
-    <div class="projects">
-      <article class="card card-feat reveal">
-        <div>
-          <p class="card-meta"><span class="num">01</span><span data-i18n="p1.cat">Suporte em TI</span></p>
-          <h3><a href="https://github.com/MateusSantos590/base-troubleshooting" target="_blank" rel="noopener noreferrer" data-i18n="p1.name">Base de troubleshooting</a></h3>
-          <p data-i18n="p1.desc">20 guias de troubleshooting N1 para Help Desk e Service Desk. Cada guia vai do sintoma aos testes, diz o que anotar no chamado e quando escalar para o N2.</p>
-          <p class="demo" data-i18n="p1.demo">É um portfólio de estudo: os cenários são didáticos e ainda não foram validados em laboratório.</p>
-          <ul class="tags" data-i18n="p1.tags"><li>Diagnóstico</li><li>Documentação</li><li>Atendimento</li></ul>
-          <span class="card-cta"><span data-i18n="cta.gh">Ver no GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+
+    <article class="work">
+      <div class="work-text reveal">
+        <p class="card-meta"><span class="num">01</span><span data-i18n="p1.cat">Suporte em TI</span></p>
+        <h3><a href="https://github.com/MateusSantos590/base-troubleshooting" target="_blank" rel="noopener noreferrer" data-i18n="p1.name">Base de troubleshooting</a></h3>
+        <p data-i18n="p1.desc">32 guias de troubleshooting N1 para Help Desk e Service Desk. Cada guia vai do sintoma aos testes, explica o porquê de cada passo e diz quando escalar para o N2.</p>
+        <p class="demo" data-i18n="p1.demo">Os guias são cenários didáticos, ainda não validados em laboratório. Os atendimentos reais ficam numa seção separada, como o caso da barbearia.</p>
+        <ul class="tags" data-i18n="p1.tags"><li>Diagnóstico</li><li>Documentação</li><li>Atendimento</li></ul>
+        <div class="work-links"><a class="btn" href="https://github.com/MateusSantos590/base-troubleshooting" target="_blank" rel="noopener noreferrer"><span data-i18n="cta.gh">Ver no GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </div>
+      <div class="work-visual reveal" style="--d:120ms">
+        <div class="doc" lang="pt-BR" role="group" aria-label="Trecho do guia KB-08" data-i18n-label="p1.doc">
+          <p class="doc-path"><span>guias/kb-08-ip-169-254.md</span><span>DHCP</span></p>
+          <p class="doc-title">KB-08: Endereço IPv4 169.254.x.x</p>
+          <p class="doc-meta">Quem executa: N1</p>
+          <p class="doc-quote"><strong>Em uma frase:</strong> o computador pediu um endereço à rede, ninguém respondeu, e ele inventou um sozinho (<code>169.254.x.x</code>).</p>
+          <ol class="doc-steps">
+            <li>Identifique o adaptador certo</li>
+            <li>Confira a conexão física e a rede</li>
+            <li>Confirme que o DHCP está habilitado</li>
+            <li>Tente renovar o endereço</li>
+          </ol>
+          <p class="doc-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg><span>Não defina um IP fixo “para testar”: ele pode entrar em conflito com outro equipamento e derrubar os dois.</span></p>
         </div>
-        <ol class="flow" data-i18n="p1.flow">
-          <li><b>Sintoma</b><span>o que o usuário relata</span></li>
-          <li><b>Causa</b><span>o que realmente falhou</span></li>
-          <li><b>Solução</b><span>o passo a passo para resolver</span></li>
-        </ol>
-      </article>
+      </div>
+    </article>
 
-      <article class="card reveal">
-        <p class="card-meta"><span class="num">02</span><span data-i18n="p2.cat">Dados e BI</span></p>
-        <h3><a href="https://github.com/MateusSantos590/Projeto_analise_dados-desigualdade_educacional_no_brasil_ENEM23" target="_blank" rel="noopener noreferrer" data-i18n="p2.name">Desigualdade educacional no Brasil</a></h3>
-        <p data-i18n="p2.desc">Como o contexto socioeconômico se relaciona com o desempenho no ENEM? Análise exploratória dos microdados de 2023 em Python.</p>
-        <ul class="tags" data-i18n="p2.tags"><li>Python</li><li>Pandas</li><li>Análise exploratória</li></ul>
-        <span class="card-cta"><span data-i18n="cta.gh">Ver no GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-      </article>
-
-      <article class="card reveal" style="--d:80ms">
-        <p class="card-meta"><span class="num">03</span><span>Python</span></p>
-        <h3><a href="https://github.com/MateusSantos590/Game_Flappy-Bird-Custom" target="_blank" rel="noopener noreferrer">Flappy Bird Custom</a></h3>
-        <p data-i18n="p3.desc">Jogo em Python e Pygame com temas, moedas e personalização, organizado como um projeto completo.</p>
-        <ul class="tags" data-i18n="p3.tags"><li>Python</li><li>Pygame</li><li>Lógica de programação</li></ul>
-        <span class="card-cta"><span data-i18n="cta.gh">Ver no GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-      </article>
-
-      <article class="card reveal" style="--d:160ms">
-        <p class="card-meta"><span class="num">04</span><span data-i18n="p4.cat">Aplicação prática</span></p>
-        <h3><a href="https://github.com/MateusSantos590/Controle-de-senhas" target="_blank" rel="noopener noreferrer" data-i18n="p4.name">Controle de senhas</a></h3>
-        <p data-i18n="p4.desc">Aplicação em Python para gerenciar credenciais e praticar a estrutura de um programa de uso diário.</p>
-        <ul class="tags" data-i18n="p4.tags"><li>Python</li><li>Projeto de estudo</li></ul>
-        <span class="card-cta"><span data-i18n="cta.gh">Ver no GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-      </article>
-
-      <article class="card reveal" style="--d:240ms">
-        <p class="card-meta"><span class="num">05</span><span data-i18n="p5.cat">IA aplicada</span></p>
+    <article class="work work-rev">
+      <div class="work-text reveal">
+        <p class="card-meta"><span class="num">02</span><span data-i18n="p5.cat">IA aplicada</span></p>
         <h3><a href="https://github.com/MateusSantos590/detector_de_sentimentos" target="_blank" rel="noopener noreferrer" data-i18n="p5.name">Detector de sentimento</a></h3>
-        <p data-i18n="p5.desc">App web que recebe uma avaliação em português e diz se ela é positiva, neutra ou negativa, com a confiança do modelo. Usa um modelo pronto do Hugging Face e está publicado no Streamlit. A acurácia foi medida em apenas 20 frases escritas à mão, então serve como estudo.</p>
+        <p data-i18n="p5.desc">App web que recebe uma avaliação em português e diz se ela é positiva, neutra ou negativa, com a confiança do modelo. Usa um modelo pronto do Hugging Face e está publicado no Streamlit.</p>
+        <p class="demo" data-i18n="p5.demo">A acurácia foi medida em apenas 20 frases escritas à mão, então serve como estudo.</p>
         <ul class="tags" data-i18n="p5.tags"><li>Python</li><li>Hugging Face</li><li>Streamlit</li></ul>
-        <span class="card-cta"><span data-i18n="cta.gh">Ver no GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-      </article>
+        <div class="work-links">
+          <a class="btn btn-primary" href="https://mateussantos590-detector-de-sentimentos-app-tkpz9d.streamlit.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="p5.app">Abrir o app</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn" href="https://github.com/MateusSantos590/detector_de_sentimentos" target="_blank" rel="noopener noreferrer"><span data-i18n="cta.gh">Ver no GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </div>
+      <div class="work-visual reveal" style="--d:120ms">
+        <figure class="shot">
+          <picture>
+            <source srcset="img/projeto-sentimento.webp" type="image/webp">
+            <img src="img/projeto-sentimento.jpg" alt="Tela do app: a avaliação “O produto chegou rápido e funcionou perfeitamente, adorei!” classificada como positiva, com 91% de confiança." data-i18n-alt="p5.alt" width="1200" height="984" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+      </div>
+    </article>
+
+    <div class="others">
+      <h3 class="others-h reveal" data-i18n="p.other">Outros projetos</h3>
+      <ul class="index stagger">
+        <li><a class="idx" href="https://github.com/MateusSantos590/Projeto_analise_dados-desigualdade_educacional_no_brasil_ENEM23" target="_blank" rel="noopener noreferrer"><span class="num">03</span><span class="idx-name" data-i18n="p2.name">Desigualdade educacional no Brasil</span><span class="idx-desc" data-i18n="p2.desc">Como o contexto socioeconômico se relaciona com o desempenho no ENEM? Análise exploratória dos microdados de 2023.</span><span class="idx-stack">Python, Pandas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        <li><a class="idx" href="https://github.com/MateusSantos590/Game_Flappy-Bird-Custom" target="_blank" rel="noopener noreferrer"><span class="num">04</span><span class="idx-name">Flappy Bird Custom</span><span class="idx-desc" data-i18n="p3.desc">Jogo com temas, moedas e personalização, organizado como um projeto completo.</span><span class="idx-stack">Python, Pygame</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        <li><a class="idx" href="https://github.com/MateusSantos590/Controle-de-senhas" target="_blank" rel="noopener noreferrer"><span class="num">05</span><span class="idx-name" data-i18n="p4.name">Controle de senhas</span><span class="idx-desc" data-i18n="p4.desc">Aplicação para gerenciar credenciais e praticar a estrutura de um programa de uso diário.</span><span class="idx-stack">Python</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      </ul>
     </div>
     <a class="more" href="https://github.com/MateusSantos590?tab=repositories" target="_blank" rel="noopener noreferrer"><span data-i18n="p.all">Ver todos os repositórios</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </section>
@@ -553,12 +760,8 @@ html:has(.modal[open]){overflow:hidden}
 
   <section id="sobre" class="section wrap" aria-labelledby="sobre-title">
     <div class="about">
-      <figure class="photo reveal">
-        <span class="photo-fallback" aria-hidden="true">mt</span>
-        <img src="foto.jpg" alt="Mateus Telles" width="800" height="1000" loading="lazy" decoding="async">
-      </figure>
+      <h2 id="sobre-title" class="reveal" data-i18n="a.title">Movido pela vontade de aprender.</h2>
       <div class="about-text reveal" style="--d:80ms">
-        <h2 id="sobre-title" data-i18n="a.title">Movido pela vontade de aprender.</h2>
         <p data-i18n="a.p1">Sou apaixonado por tecnologia, e o que me trouxe para a área foi a vontade de aprender coisas novas todos os dias.</p>
         <p data-i18n="a.p2">Meus primos foram os primeiros a me incentivar a transformar esse interesse em carreira. Hoje curso ADS na UNG e atendo pequenos negócios como freelancer, onde pratico o que mais gosto: ouvir, organizar e resolver.</p>
       </div>
@@ -675,11 +878,15 @@ html:has(.modal[open]){overflow:hidden}
     </div>
   </section>
 
-  <section id="contato" class="section wrap" aria-labelledby="contato-title">
-    <div class="contact">
+  <section id="contato" class="band band-section" aria-labelledby="contato-title">
+    <div class="contact wrap">
       <div class="contact-intro reveal">
         <h2 id="contato-title" data-i18n="ct.title">Vamos conversar?</h2>
         <p data-i18n="ct.sub">Tem uma vaga de estágio ou júnior em suporte ou dados? Vou gostar de saber mais.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:mateussantos147854@gmail.com"><span data-i18n="ct.mail">Enviar e-mail</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn" href="curriculo.pdf" download="Curriculo_Mateus_Santos_Telles.pdf" data-i18n="ct.cv">Baixar currículo</a>
+        </div>
       </div>
       <div class="contact-list stagger" style="--d:80ms">
         <div class="row">
@@ -693,9 +900,11 @@ html:has(.modal[open]){overflow:hidden}
   </section>
 </main>
 
-<footer class="footer wrap">
-  <span>© 2026 Mateus Santos Telles</span>
-  <a href="#inicio" data-i18n="f.top">Voltar ao topo</a>
+<footer class="footer band">
+  <div class="wrap">
+    <span>© 2026 Mateus Santos Telles</span>
+    <a href="#inicio" data-i18n="f.top">Voltar ao topo</a>
+  </div>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
 <dialog class="modal" id="cert-modal" aria-labelledby="cm-title">
@@ -748,7 +957,7 @@ html:has(.modal[open]){overflow:hidden}
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const photo = $('.photo img');
+  const photo = $('.ticket-photo img');
   if (photo) { photo.addEventListener('error', () => photo.remove()); if (photo.complete && !photo.naturalWidth) photo.remove(); }
 
   /* ---------- Idiomas ---------- */
@@ -757,32 +966,51 @@ html:has(.modal[open]){overflow:hidden}
     'meta.desc': 'Portfolio of Mateus Santos Telles: IT support, data analysis and Python projects. Systems Analysis student in São Paulo, open to internship and junior roles.',
     'skip': 'Skip to content',
     'a.nav': 'Main', 'a.lang': 'Switch language to Portuguese', 'a.theme': 'Dark theme',
-    'nav.projects': 'Projects', 'nav.method': 'Method', 'nav.about': 'About', 'nav.certs': 'Certificates', 'nav.contact': 'Contact',
-    'hero.status': 'Open to internship and junior roles in São Paulo',
+    'nav.case': 'Real case', 'nav.projects': 'Projects', 'nav.method': 'Method', 'nav.about': 'About', 'nav.certs': 'Certificates', 'nav.contact': 'Contact',
     'hero.title': 'IT support with a data mindset.',
-    'hero.lede': 'I’m Mateus, a Systems Analysis student who solves problems and documents every fix.',
-    'hero.cta': 'See projects', 'hero.talk': 'Get in touch', 'hero.cv': 'Download résumé (Portuguese)',
-    't.head': 'Quick summary', 't.focus': 'Focus', 't.focusv': 'IT support, Help Desk Tier 1', 't.also': 'Also', 't.alsov': 'Data and BI',
-    't.seek': 'Seeking', 't.seekv': 'Internship or junior role, on-site, hybrid or remote', 't.loc': 'Based in', 't.locv': 'São Paulo, Brazil',
+    'hero.lede': 'I’m Mateus, a Systems Analysis student in São Paulo. I fix the problem, prove it’s fixed and document the solution.',
+    'hero.cta': 'See the real case', 'hero.talk': 'Get in touch', 'hero.cv': 'Download résumé (Portuguese)',
+    't.role': 'IT support, Help Desk Tier 1, data and BI', 't.status': 'Status', 't.statusv': 'Open to internship and junior roles',
+    't.seek': 'Work mode', 't.seekv': 'On-site, hybrid or remote', 't.loc': 'Based in', 't.locv': 'São Paulo, Brazil',
     't.edu': 'Education', 't.eduv': 'Systems Analysis at UNG, graduating 2027', 't.time': 'Time in São Paulo',
+    'pr.1': 'problems fixed and tested in a real case', 'pr.2': 'troubleshooting guides published on GitHub',
+    'pr.3': 'of courses with verifiable certificates', 'pr.4': 'small businesses served as a freelancer',
+    'k.title': 'One barbershop, seven flaws, seven proofs.',
+    'k.sub': 'A real IT audit at a 4-person business with no IT staff. It took 2 visits and 10 hours, and every fix was tested in front of the owner. Anonymous client, with written permission to publish.',
+    'k.m1': 'Internet speed at the back of the shop', 'k.m1a': 'Before: 6 Mbps. After: 52 Mbps.', 'k.before': 'Before', 'k.after': 'After',
+    'k.m1p': 'Router moved, channel tuned and three separate networks: staff, cameras and customers. Measured again at the same 4 spots, with the same device, at the same time of day.',
+    'k.m2': 'Deleted file recovered', 'k.m2p': 'There was no backup at all. Now there is a daily cloud backup and a weekly one on an offline USB drive.',
+    'k.m3': 'The owner named 3 devices on the network. The scan found 9.',
+    'k.l1': 'named by the owner', 'k.l2': 'not named', 'k.l3': 'from former staff', 'k.l4': 'owner unknown',
+    'k.m4': 'Critical accounts with two-step verification', 'k.of6': 'of 6',
+    'k.m4p': 'All 6 used to share one password and none asked for a code. Former staff lost access.',
+    'k.hp': 'Problem', 'k.hv': 'Proof it was fixed',
+    'k1.t': 'Unknown devices on the network', 'k1.p': 'A new scan 7 days later found no unknown devices.',
+    'k2.t': 'Weak, unsegmented Wi-Fi', 'k2.p': 'From 6 to 52 Mbps at the back of the shop, and the customer network can no longer reach the laptop.',
+    'k3.t': 'No backup of the data', 'k3.p': 'A file was deleted in front of the owner and recovered in 3 minutes.',
+    'k4.t': 'One password for everything', 'k4.p': 'All 6 accounts ask for a phone code, and no former employee has access.',
+    'k5.t': 'Antivirus not updated for over 90 days', 'k5.p': 'Updated, and a full scan found no threats.',
+    'k6.t': 'Router with the factory password', 'k6.p': 'The label password is rejected and no port answers from outside.',
+    'k7.t': 'Cameras open to the internet', 'k7.p': 'Access over 4G, from outside the shop, is blocked.',
+    'k.ref': 'References: CIS Controls v8 (IG1) and NIST CSF 2.0.', 'k.read': 'Read the full case (Portuguese)', 'k.docs': 'Documents on GitHub',
     'p.title': 'Projects that show how I think.',
     'p.sub': 'From troubleshooting to data analysis, with code and documentation open on GitHub.',
     'p1.cat': 'IT support', 'p1.name': 'Troubleshooting knowledge base',
-    'p1.desc': '20 N1 troubleshooting guides for Help Desk and Service Desk. Each guide goes from symptom to tests, says what to log in the ticket and when to escalate to L2.',
-    'p1.demo': 'It is a study portfolio: the scenarios are didactic and have not been validated in a lab yet.',
+    'p1.desc': '32 Tier 1 troubleshooting guides for Help Desk and Service Desk. Each guide goes from symptom to tests, explains the reason behind every step and says when to escalate to Tier 2.',
+    'p1.demo': 'The guides are teaching scenarios, not yet validated in a lab. Real support work lives in a separate section, like the barbershop case.',
+    'p1.doc': 'Excerpt from guide KB-08, in Portuguese',
     'p1.tags': '<li>Diagnosis</li><li>Documentation</li><li>User support</li>',
-    'p1.flow': '<li><b>Symptom</b><span>what the user reports</span></li><li><b>Cause</b><span>what actually failed</span></li><li><b>Fix</b><span>the steps to solve it</span></li>',
     'cta.gh': 'View on GitHub',
     'p2.cat': 'Data and BI', 'p2.name': 'Educational inequality in Brazil',
-    'p2.desc': 'How does socioeconomic background relate to ENEM exam scores? An exploratory analysis of 2023 microdata in Python.',
-    'p2.tags': '<li>Python</li><li>Pandas</li><li>Exploratory analysis</li>',
-    'p3.desc': 'A Python and Pygame game with themes, coins and customization, built as a complete project.',
-    'p3.tags': '<li>Python</li><li>Pygame</li><li>Programming logic</li>',
-    'p4.cat': 'Practical app', 'p4.name': 'Password manager',
-    'p4.desc': 'A Python app for managing credentials and practicing the structure of an everyday tool.',
-    'p4.tags': '<li>Python</li><li>Study project</li>',
+    'p2.desc': 'How does socioeconomic background relate to ENEM exam scores? An exploratory analysis of the 2023 microdata.',
+    'p3.desc': 'A game with themes, coins and customization, built as a complete project.',
+    'p4.name': 'Password manager',
+    'p4.desc': 'An app for managing credentials and practicing the structure of an everyday tool.',
     'p5.cat': 'Applied AI', 'p5.name': 'Sentiment detector',
-    'p5.desc': 'A web app that takes a review in Portuguese and says whether it is positive, neutral or negative, with the model confidence. It uses a ready-made Hugging Face model and is published on Streamlit. Accuracy was measured on only 20 hand-written sentences, so treat it as a study.',
+    'p5.desc': 'A web app that takes a review in Portuguese and says whether it is positive, neutral or negative, with the model confidence. It uses a ready-made Hugging Face model and is published on Streamlit.',
+    'p5.demo': 'Accuracy was measured on only 20 hand-written sentences, so treat it as a study.', 'p5.app': 'Open the app',
+    'p5.alt': 'App screen: the review “O produto chegou rápido e funcionou perfeitamente, adorei!” (“It arrived fast and worked perfectly, loved it!”) classified as positive with 91% confidence.',
+    'p.other': 'Other projects',
     'p5.tags': '<li>Python</li><li>Hugging Face</li><li>Streamlit</li>',
     'p.all': 'See all repositories',
     'm.title': 'How I handle a support ticket.',
@@ -833,7 +1061,7 @@ html:has(.modal[open]){overflow:hidden}
     'c5.d': 'My first contact with Python, building a complete program in VS Code: a restaurant registration system with a terminal menu. It used strings, functions, lists, dictionaries, loops and error handling with try/except.',
     'c5.s': '<li>Python</li><li>Functions</li><li>Lists and dictionaries</li><li>Exception handling</li><li>VS Code</li>',
     'ct.title': 'Let’s talk.', 'ct.sub': 'Have an internship or junior role in IT support or data? I’d love to hear about it.',
-    'ct.copy': 'Copy email', 'ct.li': 'Professional profile', 'ct.gh': 'Code and projects',
+    'ct.copy': 'Copy email', 'ct.mail': 'Send an email', 'ct.cv': 'Download résumé (Portuguese)', 'ct.li': 'Professional profile', 'ct.gh': 'Code and projects',
     'f.top': 'Back to top',
     'toast.ok': 'Email copied', 'toast.fail': 'Couldn’t copy. Use the email link instead.'
   };
@@ -844,9 +1072,11 @@ html:has(.modal[open]){overflow:hidden}
   };
   const textNodes = $$('[data-i18n]');
   const labelNodes = $$('[data-i18n-label]');
+  const altNodes = $$('[data-i18n-alt]');
   const metaDesc = $('meta[name="description"]');
   textNodes.forEach(n => { PT[n.dataset.i18n] = n.innerHTML; });
   labelNodes.forEach(n => { PT[n.dataset.i18nLabel] = n.getAttribute('aria-label'); });
+  altNodes.forEach(n => { PT[n.dataset.i18nAlt] = n.alt; });
   PT['meta.title'] = document.title;
   PT['meta.desc'] = metaDesc.content;
   let lang = 'pt';
@@ -917,6 +1147,7 @@ html:has(.modal[open]){overflow:hidden}
     const d = lang === 'en' ? EN : PT;
     textNodes.forEach(n => { const v = d[n.dataset.i18n]; if (v != null) n.innerHTML = v; });
     labelNodes.forEach(n => { const v = d[n.dataset.i18nLabel]; if (v != null) n.setAttribute('aria-label', v); });
+    altNodes.forEach(n => { const v = d[n.dataset.i18nAlt]; if (v != null) n.alt = v; });
     root.lang = lang === 'en' ? 'en-US' : 'pt-BR';
     document.title = d['meta.title'];
     metaDesc.content = d['meta.desc'];
