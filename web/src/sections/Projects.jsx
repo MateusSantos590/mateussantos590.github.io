@@ -11,21 +11,6 @@ const Crosshair = lazy(() => import('../components/reactbits/Crosshair'));
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
 function Extra({ project }) {
-  if (project.metrics) {
-    return (
-      <ul className="metrics" aria-label="Resultados medidos">
-        {project.metrics.map(m => (
-          <li key={m.label}>
-            <b>
-              {m.n}
-              {m.unit ? <small>{m.unit}</small> : null}
-            </b>
-            <span>{m.label}</span>
-          </li>
-        ))}
-      </ul>
-    );
-  }
   if (project.image) {
     const { avif, webp, jpg, w, h, alt } = project.image;
     // Card tem ~340px no desktop (3 colunas) e quase a largura da tela abaixo de 1025px.

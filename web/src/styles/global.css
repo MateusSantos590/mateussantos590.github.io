@@ -783,48 +783,6 @@ time,
   color: var(--text-secondary);
 }
 
-.metrics {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius);
-  background: var(--bg-inset);
-}
-
-.metrics li {
-  display: grid;
-  align-content: start;
-  gap: 6px;
-  padding: 14px;
-  border-left: 1px solid var(--border-hairline);
-}
-
-.metrics li:first-child {
-  border-left: 0;
-}
-
-.metrics b {
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.metrics b small {
-  margin-left: 3px;
-  font-size: 0.55em;
-  color: var(--accent-primary);
-}
-
-.metrics span {
-  font-size: 0.75rem;
-  line-height: 1.4;
-  color: var(--text-muted);
-}
-
 .doc {
   display: grid;
   gap: 8px;
@@ -1503,18 +1461,6 @@ time,
   .skill:nth-child(3) {
     grid-column: auto;
     grid-row: auto;
-  }
-
-  .metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .metrics li:nth-child(3) {
-    border-left: 0;
-  }
-
-  .metrics li:nth-child(n + 3) {
-    border-top: 1px solid var(--border-hairline);
   }
 
   .index a {
