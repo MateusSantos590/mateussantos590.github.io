@@ -1,0 +1,84 @@
+import { lazy, Suspense, useRef } from 'react';
+import Topbar from './components/Topbar';
+import Navigation from './components/Navigation';
+import Toast from './components/Toast';
+import Crosshair from './components/reactbits/Crosshair';
+import CurvedLoop from './components/reactbits/CurvedLoop';
+import Hero from './sections/Hero';
+import useMediaQuery from './hooks/useMediaQuery';
+import { PILLARS } from './data/content';
+import { CROSSHAIR } from './data/crosshair';
+
+const Projects = lazy(() => import('./sections/Projects'));
+const About = lazy(() => import('./sections/About'));
+const Stack = lazy(() => import('./sections/Stack'));
+const Contact = lazy(() => import('./sections/Contact'));
+const Footer = lazy(() => import('./sections/Footer'));
+
+// Altura reservada enquanto o trecho carrega, para o layout não pular (CLS).
+const Reserve = ({ h }) => <div className="section-fallback" style={{ '--reserve': h }} aria-hidden="true" />;
+
+
+export default function App() {
+  const heroRef = useRef(null);
+  // Só em mouse/trackpad. No toque, o canvas nem é montado.
+  const precise = useMediaQuery('(hover: hover) and (pointer: fine)');
+  const narrow = useMediaQuery('(max-width: 640px)');
+
+  return (
+    <>
+      <a className="skip-link" href="#conteudo">
+        Pular para o conteúdo
+      </a>
+      <Topbar />
+      <main id="conteudo">
+        <Hero sectionRef={heroRef}>{precise ? <Crosshair containerRef={heroRef} {...CROSSHAIR} /> : null}</Hero>
+
+        <div className="loop-band">
+          <CurvedLoop
+            marqueeText={PILLARS}
+            separator="✦"
+            separatorColor="#f5a524"
+            className="loop-text"
+            speed={1}
+            curveAmount={narrow ? 70 : 110}
+            fontSize={narrow ? 92 : 52}
+            fontWeight={400}
+            edgeFade={0.35}
+            scrollBoost={0.25}
+            interactive
+          />
+        </div>
+
+        <section id="projetos" className="section projects" tabIndex={-1} aria-labelledby="projetos-title">
+          <Suspense fallback={<Reserve h="2400px" />}>
+            <Projects crosshair={precise} />
+          </Suspense>
+        </section>
+
+        <section id="sobre" className="section" tabIndex={-1} aria-labelledby="sobre-title">
+          <Suspense fallback={<Reserve h="1100px" />}>
+            <About />
+          </Suspense>
+        </section>
+
+        <section id="stack" className="section" tabIndex={-1} aria-labelledby="stack-title">
+          <Suspense fallback={<Reserve h="1300px" />}>
+            <Stack />
+          </Suspense>
+        </section>
+
+        <section id="contato" className="section contact" tabIndex={-1} aria-labelledby="contato-title">
+          <Suspense fallback={<Reserve h="800px" />}>
+            <Contact />
+          </Suspense>
+        </section>
+      </main>
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
+      <Navigation />
+      <Toast />
+    </>
+  );
+}
