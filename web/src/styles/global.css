@@ -384,8 +384,8 @@ time,
 
 .hero-main {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-  align-items: end;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
   gap: clamp(32px, 6vw, 80px);
   padding-block: clamp(48px, 8vw, 104px) clamp(40px, 6vw, 72px);
 }
@@ -412,73 +412,83 @@ time,
   padding-top: 4px;
 }
 
-/* Fluxo do método (decorativo) */
-.flow {
-  position: relative;
-  height: 132px;
-  margin-top: 28px;
+/* Cartão do método (coluna direita do Hero) */
+.hero-side {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
 }
 
-.flow svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.flow path {
-  fill: none;
-  stroke: var(--border-strong);
-  stroke-width: 1;
-}
-
-.flow-node {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 12px 8px 8px;
+.method-card {
   border: 1px solid var(--border-hairline);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   background: var(--bg-surface);
   box-shadow: var(--edge-light);
+}
+
+.method-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.method-card-head .label {
+  color: var(--text-muted);
+}
+
+.method-card-status {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  line-height: 1.3;
-  color: var(--text-primary);
-}
-
-.flow-node .label-tag {
-  min-width: 24px;
-  color: var(--text-secondary);
-}
-
-.flow-node.is-live {
-  border-color: rgba(245, 165, 36, 0.4);
-  background: linear-gradient(180deg, #1b1610, #120f0b);
-}
-
-.flow-node.is-live .label-tag {
-  border-color: rgba(245, 165, 36, 0.5);
-  color: var(--accent-primary);
-}
-
-.flow-status {
-  position: absolute;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.14em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent-primary);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .flow-status {
+  .method-card-status {
     animation: pulse 1.8s ease-in-out infinite;
   }
+}
+
+.method-card-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  padding: 16px;
+}
+
+.method-card-steps li {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  background: var(--bg-inset);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.method-card-steps .num {
+  color: var(--text-muted);
+}
+
+.method-card-steps .is-live {
+  border-color: rgba(245, 165, 36, 0.55);
+  background: var(--accent-soft);
+}
+
+.method-card-steps .is-live .num {
+  color: var(--accent-primary);
 }
 
 /* Crachá */
@@ -689,18 +699,52 @@ time,
   z-index: 1;
 }
 
-.card--barbearia {
-  grid-column: span 4;
-}
-.card--troubleshooting {
-  grid-column: span 2;
-}
-.card--sentimento,
-.card--enem {
-  grid-column: span 3;
-}
+.card--barbearia,
 .card--web {
   grid-column: span 6;
+}
+.card--troubleshooting,
+.card--sentimento,
+.card--enem {
+  grid-column: span 2;
+}
+
+/* Caso real em destaque: texto à esquerda, métricas 2x2 à direita */
+@media (min-width: 1025px) {
+  .card--barbearia {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-areas:
+      'meta meta'
+      'title metrics'
+      'body metrics'
+      'tags links';
+    column-gap: 48px;
+    row-gap: 18px;
+    align-items: start;
+  }
+  .card--barbearia .card-meta { grid-area: meta; }
+  .card--barbearia h3 { grid-area: title; font-size: clamp(1.375rem, 1rem + 0.9vw, 1.75rem); }
+  .card--barbearia .card-body { grid-area: body; }
+  .card--barbearia .metrics {
+    grid-area: metrics;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-self: stretch;
+  }
+  .card--barbearia .metrics li:nth-child(3) { border-left: 0; }
+  .card--barbearia .metrics li:nth-child(n + 3) { border-top: 1px solid var(--border-hairline); }
+  .card--barbearia .metrics li { padding: 20px; align-content: end; }
+  .card--barbearia .metrics b { font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem); }
+  .card--barbearia .tags { grid-area: tags; align-self: center; }
+  .card--barbearia .card-links { grid-area: links; margin-top: 0; justify-content: flex-end; }
+
+  /* Nos três cards estreitos, rótulo acima do texto */
+  .card--troubleshooting .psr > div,
+  .card--sentimento .psr > div,
+  .card--enem .psr > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
 }
 
 .card-meta {
@@ -1438,9 +1482,6 @@ time,
     align-items: start;
   }
 
-  .flow {
-    display: none;
-  }
 
   .proof {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1560,4 +1601,11 @@ time,
   overflow: hidden;
   margin: -12px;
   padding: 12px;
+}
+
+/* No celular o cartão do método some: os mesmos 5 passos estão completos na seção Sobre. */
+@media (max-width: 640px) {
+  .method-card {
+    display: none;
+  }
 }

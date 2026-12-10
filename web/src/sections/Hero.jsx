@@ -1,27 +1,23 @@
 import { ArrowUpRight01Icon, Download04Icon } from '@hugeicons/core-free-icons';
 import Icon from '../components/Icon';
-import { PROFILE, PROOF, TOOLS } from '../data/content';
+import { METHOD, PROFILE, PROOF, TOOLS } from '../data/content';
 
-// Diagrama decorativo do método (Ouvir → Isolar → Documentar), só em telas largas.
-function Flow() {
+// Cartão do método (decorativo): os 5 passos, com o passo 3 em andamento.
+function MethodCard() {
   return (
-    <div className="flow" aria-hidden="true">
-      <svg viewBox="0 0 600 132" preserveAspectRatio="none">
-        <path d="M120 26 H230 Q250 26 250 46 V74 Q250 94 270 94 H300" />
-        <path d="M430 94 H460 Q480 94 480 74 V46 Q480 26 500 26 H520" />
-      </svg>
-      <span className="flow-node" style={{ left: 0, top: 8 }}>
-        <span className="label-tag">01</span>Ouvir
-      </span>
-      <span className="flow-status" style={{ left: '50%', top: 56, transform: 'translateX(-50%)' }}>
-        Isolando a causa…
-      </span>
-      <span className="flow-node is-live" style={{ left: '50%', top: 76, transform: 'translateX(-50%)' }}>
-        <span className="label-tag">03</span>Isolar
-      </span>
-      <span className="flow-node" style={{ right: 0, top: 8 }}>
-        <span className="label-tag">05</span>Documentar
-      </span>
+    <div className="method-card" aria-hidden="true">
+      <div className="method-card-head">
+        <span className="label">Como resolvo um chamado</span>
+        <span className="method-card-status">Isolando a causa…</span>
+      </div>
+      <ol className="method-card-steps">
+        {METHOD.map((step, i) => (
+          <li key={step.t} className={i === 2 ? 'is-live' : undefined}>
+            <span className="num">{String(i + 1).padStart(2, '0')}</span>
+            {step.t}
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
@@ -56,10 +52,11 @@ export default function Hero({ sectionRef, children }) {
               Currículo
             </a>
           </div>
-          <Flow />
         </div>
 
-        <aside className="ticket" aria-labelledby="ticket-name" data-crosshair-target>
+        <div className="hero-side">
+          <MethodCard />
+          <aside className="ticket" aria-labelledby="ticket-name" data-crosshair-target>
           <div className="ticket-head">
             <picture className="ticket-photo">
               <source type="image/avif" srcSet="/img/foto-440.avif 440w, /img/foto-880.avif 880w" sizes="72px" />
@@ -81,7 +78,8 @@ export default function Hero({ sectionRef, children }) {
               </div>
             ))}
           </dl>
-        </aside>
+          </aside>
+        </div>
       </div>
 
       <div className="wrap">
