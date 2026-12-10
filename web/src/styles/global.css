@@ -581,7 +581,7 @@ time,
 /* Faixa de provas */
 .proof {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--proof-cols, 3), minmax(0, 1fr));
   border-block: 1px solid var(--border-hairline);
 }
 
@@ -706,8 +706,7 @@ time,
   z-index: 1;
 }
 
-.card--barbearia,
-.card--web {
+.card--barbearia {
   grid-column: span 6;
 }
 .card--troubleshooting,
@@ -932,18 +931,6 @@ time,
   min-height: 40px;
   padding: 0 14px;
   font-size: 0.75rem;
-}
-
-@media (min-width: 861px) {
-  .card--web .psr {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .card--web .psr > div {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
 }
 
 .others {
@@ -1452,8 +1439,7 @@ time,
   .card--barbearia,
   .card--troubleshooting,
   .card--sentimento,
-  .card--enem,
-  .card--web {
+  .card--enem {
     grid-column: span 6;
   }
 
@@ -1531,6 +1517,11 @@ time,
 
   .proof li:nth-child(n + 3) {
     border-top: 1px solid var(--border-hairline);
+  }
+
+  /* Quantidade ímpar: o último item ocupa a linha inteira em vez de ficar sozinho num canto. */
+  .proof li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .about,

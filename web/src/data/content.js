@@ -23,8 +23,7 @@ export const PROFILE = {
 export const PROOF = [
   { n: '7/7', label: 'problemas resolvidos e testados num caso real' },
   { n: '32', label: 'guias de troubleshooting publicados no GitHub' },
-  { n: '158', unit: 'h', label: 'de cursos com certificado verificável' },
-  { n: '5', label: 'pequenos negócios atendidos como freelancer' }
+  { n: '158', unit: 'h', label: 'de cursos com certificado verificável' }
 ];
 
 export const TOOLS = ['Python', 'SQL', 'Power BI', 'Excel', 'n8n', 'Git'];
@@ -106,21 +105,6 @@ export const FEATURED = [
     stack: ['Python', 'Pandas', 'Microdados INEP'],
     links: [{ label: 'Ver no GitHub', href: 'https://github.com/MateusSantos590/Projeto_analise_dados-desigualdade_educacional_no_brasil_ENEM23', primary: true }]
   },
-  {
-    id: 'web',
-    num: '05',
-    cat: 'Desenvolvimento Web',
-    title: 'Landing pages para pequenos negócios',
-    problem: 'Negócio de bairro sem site perde cliente que procura no celular.',
-    solution: 'Páginas de apresentação responsivas, feitas para o celular e publicadas na Vercel.',
-    result: 'Três páginas no ar: uma barbearia, uma adega e uma ótica.',
-    stack: ['Front-end', 'Responsivo', 'Vercel'],
-    links: [
-      { label: 'Barbearia', href: 'https://arapuka-barber.vercel.app', primary: true },
-      { label: 'Adega', href: 'https://landing-page-adegadoale.vercel.app' },
-      { label: 'Ótica', href: 'https://optica-style.vercel.app' }
-    ]
-  }
 ];
 
 export const OTHER_PROJECTS = [
@@ -130,11 +114,10 @@ export const OTHER_PROJECTS = [
 
 export const ABOUT = [
   'Sou apaixonado por tecnologia, e o que me trouxe para a área foi a vontade de aprender coisas novas todos os dias.',
-  'Meus primos foram os primeiros a me incentivar a transformar esse interesse em carreira. Hoje curso ADS na UNG e atendo pequenos negócios como freelancer, onde pratico o que mais gosto: ouvir, organizar e resolver.'
+  'Meus primos foram os primeiros a me incentivar a transformar esse interesse em carreira. Hoje curso ADS na UNG e o que mais gosto de fazer é ouvir, organizar e resolver.'
 ];
 
 export const TIMELINE = [
-  { when: 'Ago 2025 – hoje', t: 'Freelancer na NexaData Insights', p: 'Atendo cinco pequenos negócios: identifico necessidades, explico soluções em linguagem acessível e acompanho as demandas nos prazos combinados.' },
   { when: 'Mar – jul 2026', t: 'Suporte de TI na IZATEC', p: 'Suporte a alunos em uma plataforma de aulas de programação e criação de conteúdos sobre Java e Python.' },
   { when: '2025 – 2027', t: 'Análise e Desenvolvimento de Sistemas, UNG', p: 'Tecnólogo EAD, cursando, com conclusão prevista para 2027.' }
 ];

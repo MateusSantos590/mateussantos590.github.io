@@ -83,7 +83,7 @@ export default function Hero({ sectionRef, children }) {
       </div>
 
       <div className="wrap">
-        <ul className="proof" aria-label="Números do portfólio">
+        <ul className="proof" style={{ '--proof-cols': PROOF.length }} aria-label="Números do portfólio">
           {PROOF.map(item => (
             <li key={item.label}>
               <b>
