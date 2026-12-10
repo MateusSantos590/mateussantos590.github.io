@@ -454,13 +454,14 @@ time,
 }
 
 .method-card-steps {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: flex;
   gap: 8px;
   padding: 16px;
 }
 
+/* largura proporcional ao rótulo: REPRODUZIR e DOCUMENTAR ganham mais espaço que OUVIR */
 .method-card-steps li {
+  flex: 1 1 auto;
   display: grid;
   gap: 6px;
   min-width: 0;
@@ -1102,9 +1103,14 @@ time,
 /* ---------- Stack & certificações ---------- */
 .skills {
   display: grid;
-  align-items: start;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+}
+
+/* Infraestrutura tem o triplo de itens: ocupa a coluna inteira ao lado das outras duas */
+.skill:nth-child(3) {
+  grid-column: 2;
+  grid-row: 1 / span 2;
 }
 
 .skill h3 {
@@ -1424,6 +1430,18 @@ time,
 }
 
 /* ---------- Responsivo ---------- */
+@media (max-width: 1180px) {
+  .method-card-steps {
+    gap: 6px;
+    padding: 12px;
+  }
+
+  .method-card-steps li {
+    padding: 8px 6px;
+    letter-spacing: 0.02em;
+  }
+}
+
 @media (max-width: 1024px) {
   .card--barbearia,
   .card--troubleshooting,
@@ -1476,6 +1494,20 @@ time,
   }
 }
 
+/* Tablet em paisagem: dois cards por linha em vez de uma coluna longa */
+@media (min-width: 861px) and (max-width: 1024px) {
+  .card--troubleshooting,
+  .card--sentimento {
+    grid-column: span 3;
+  }
+
+  .card--troubleshooting .psr > div,
+  .card--sentimento .psr > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
 @media (max-width: 860px) {
   .hero-main {
     grid-template-columns: 1fr;
@@ -1499,6 +1531,11 @@ time,
   .skills,
   .contact-rows {
     grid-template-columns: 1fr;
+  }
+
+  .skill:nth-child(3) {
+    grid-column: auto;
+    grid-row: auto;
   }
 
   .metrics {
@@ -1608,4 +1645,20 @@ time,
   .method-card {
     display: none;
   }
+}
+
+/* Usado pelo <Crosshair hideCursor />. Fica aqui em vez de um <style> injetado, por causa da CSP. */
+.crosshair-cursor-hidden,
+.crosshair-cursor-hidden * {
+  cursor: none !important;
+}
+
+.noscript {
+  max-width: 640px;
+  margin: 64px auto;
+  padding: 0 20px;
+}
+
+.noscript a {
+  color: var(--accent-primary);
 }

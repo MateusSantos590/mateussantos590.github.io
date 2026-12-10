@@ -59,8 +59,8 @@ export default function Hero({ sectionRef, children }) {
           <aside className="ticket" aria-labelledby="ticket-name" data-crosshair-target>
           <div className="ticket-head">
             <picture className="ticket-photo">
-              <source type="image/avif" srcSet="/img/foto-440.avif 440w, /img/foto-880.avif 880w" sizes="72px" />
-              <source type="image/webp" srcSet="/img/foto-440.webp 440w, /img/foto-880.webp 880w" sizes="72px" />
+              <source type="image/avif" srcSet="/img/foto-160.avif 160w, /img/foto-440.avif 440w" sizes="72px" />
+              <source type="image/webp" srcSet="/img/foto-160.webp 160w, /img/foto-440.webp 440w" sizes="72px" />
               <img src="/foto.jpg" alt={PROFILE.short} width="880" height="1100" fetchPriority="high" decoding="async" />
             </picture>
             <div>

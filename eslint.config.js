@@ -4,7 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 
 export default [
-  { ignores: ['assets/**', 'dist/**', 'node_modules/**'] },
+  { ignores: ['assets/**', 'dist/**', 'dist-ssr/**', 'node_modules/**'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {

@@ -2,18 +2,15 @@ import { lazy, Suspense, useRef } from 'react';
 import Topbar from './components/Topbar';
 import Navigation from './components/Navigation';
 import Toast from './components/Toast';
-import Crosshair from './components/reactbits/Crosshair';
 import CurvedLoop from './components/reactbits/CurvedLoop';
 import Hero from './sections/Hero';
 import useMediaQuery from './hooks/useMediaQuery';
 import { PILLARS } from './data/content';
 import { CROSSHAIR } from './data/crosshair';
 
-const Projects = lazy(() => import('./sections/Projects'));
-const About = lazy(() => import('./sections/About'));
-const Stack = lazy(() => import('./sections/Stack'));
-const Contact = lazy(() => import('./sections/Contact'));
-const Footer = lazy(() => import('./sections/Footer'));
+const Crosshair = lazy(() => import('./components/reactbits/Crosshair'));
+// Seções abaixo da dobra: sob demanda no cliente, diretas no prerender (ver vite.config.js).
+import { About, Contact, Footer, Projects, Stack } from './sections/registry';
 
 // Altura reservada enquanto o trecho carrega, para o layout não pular (CLS).
 const Reserve = ({ h }) => <div className="section-fallback" style={{ '--reserve': h }} aria-hidden="true" />;
@@ -32,7 +29,13 @@ export default function App() {
       </a>
       <Topbar />
       <main id="conteudo">
-        <Hero sectionRef={heroRef}>{precise ? <Crosshair containerRef={heroRef} {...CROSSHAIR} /> : null}</Hero>
+        <Hero sectionRef={heroRef}>
+          {precise ? (
+            <Suspense fallback={null}>
+              <Crosshair containerRef={heroRef} {...CROSSHAIR} />
+            </Suspense>
+          ) : null}
+        </Hero>
 
         <div className="loop-band">
           <CurvedLoop

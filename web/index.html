@@ -2,7 +2,7 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+    <!--csp-->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Mateus Telles | Dados, BI e Suporte de TI</title>
@@ -20,7 +20,8 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" as="image" type="image/avif" href="/img/foto-440.avif" />
+    <link rel="preload" as="image" type="image/avif" href="/img/foto-160.avif" />
+    <!--font-preload-->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -34,13 +35,11 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
     <noscript>
-      <main style="max-width:640px;margin:64px auto;padding:0 20px;font-family:system-ui,sans-serif;color:#ededed">
-        <h1>Mateus Santos Telles</h1>
-        <p>Suporte de TI, análise de dados e automação. Estudante de ADS em São Paulo.</p>
-        <p><a style="color:#f5a524" href="mailto:mateussantos147854@gmail.com">mateussantos147854@gmail.com</a> · <a style="color:#f5a524" href="https://github.com/MateusSantos590">GitHub</a> · <a style="color:#f5a524" href="https://www.linkedin.com/in/mateusantostelles/">LinkedIn</a> · <a style="color:#f5a524" href="/curriculo.pdf">Currículo</a></p>
-      </main>
+      <div class="noscript">
+        <p>Este site funciona melhor com JavaScript. Contato direto: <a href="mailto:mateussantos147854@gmail.com">mateussantos147854@gmail.com</a> · <a href="https://github.com/MateusSantos590">GitHub</a> · <a href="https://www.linkedin.com/in/mateusantostelles/">LinkedIn</a> · <a href="/curriculo.pdf">Currículo</a></p>
+      </div>
     </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>

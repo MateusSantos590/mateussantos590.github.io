@@ -83,7 +83,8 @@ export const FEATURED = [
     result: 'Publicado no Streamlit. A acurácia foi medida em apenas 20 frases escritas à mão, então serve como estudo.',
     stack: ['Python', 'Hugging Face', 'Streamlit'],
     image: {
-      webp: '/img/projeto-sentimento.webp',
+      avif: '/img/projeto-sentimento-640.avif 640w, /img/projeto-sentimento-960.avif 960w, /img/projeto-sentimento-1200.avif 1200w',
+      webp: '/img/projeto-sentimento-640.webp 640w, /img/projeto-sentimento-960.webp 960w, /img/projeto-sentimento-1200.webp 1200w',
       jpg: '/img/projeto-sentimento.jpg',
       w: 1200,
       h: 984,

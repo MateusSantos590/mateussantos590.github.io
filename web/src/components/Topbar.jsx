@@ -6,7 +6,7 @@ export default function Topbar() {
   return (
     <header className="topbar">
       <div className="wrap topbar-inner">
-        <a className="brand" href="#inicio" aria-label={`${PROFILE.short}, voltar ao início`}>
+        <a className="brand" href="#inicio">
           <span className="brand-mark" aria-hidden="true">{PROFILE.initials}</span>
           {PROFILE.short}
         </a>

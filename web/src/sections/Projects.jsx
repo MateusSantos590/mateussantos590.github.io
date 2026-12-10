@@ -1,10 +1,11 @@
-import { useRef } from 'react';
+import { lazy, Suspense, useRef } from 'react';
 import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons';
-import Crosshair from '../components/reactbits/Crosshair';
 import { CROSSHAIR } from '../data/crosshair';
 import Icon from '../components/Icon';
 import SectionHead from './SectionHead';
 import { FEATURED, OTHER_PROJECTS, PROFILE } from '../data/content';
+
+const Crosshair = lazy(() => import('../components/reactbits/Crosshair'));
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
@@ -25,10 +26,13 @@ function Extra({ project }) {
     );
   }
   if (project.image) {
-    const { webp, jpg, w, h, alt } = project.image;
+    const { avif, webp, jpg, w, h, alt } = project.image;
+    // Card tem ~340px no desktop (3 colunas) e quase a largura da tela abaixo de 1025px.
+    const sizes = '(min-width: 1025px) 340px, (min-width: 861px) 44vw, 92vw';
     return (
       <picture className="shot">
-        <source srcSet={webp} type="image/webp" />
+        <source srcSet={avif} sizes={sizes} type="image/avif" />
+        <source srcSet={webp} sizes={sizes} type="image/webp" />
         <img src={jpg} alt={alt} width={w} height={h} loading="lazy" decoding="async" />
       </picture>
     );
@@ -114,7 +118,11 @@ export default function Projects({ crosshair = false }) {
       </SectionHead>
 
       <div className="bento-zone" ref={zoneRef}>
-        {crosshair ? <Crosshair containerRef={zoneRef} {...CROSSHAIR} /> : null}
+        {crosshair ? (
+          <Suspense fallback={null}>
+            <Crosshair containerRef={zoneRef} {...CROSSHAIR} />
+          </Suspense>
+        ) : null}
         <div className="bento">
         {FEATURED.map(project => (
           <ProjectCard key={project.id} project={project} />

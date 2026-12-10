@@ -419,7 +419,6 @@ const Crosshair = ({
 
   return (
     <>
-      <style>{`.${HIDDEN}, .${HIDDEN} * { cursor: none !important; }`}</style>
       <canvas
         ref={canvasRef}
         aria-hidden="true"
