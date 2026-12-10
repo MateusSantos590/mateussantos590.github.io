@@ -1012,6 +1012,8 @@ time,
 
 .timeline {
   display: grid;
+  /* Sem isso, com poucos itens as linhas esticam para igualar a altura do texto ao lado. */
+  align-content: start;
   border-top: 1px solid var(--border-hairline);
 }
 

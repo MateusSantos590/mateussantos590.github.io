@@ -1,6 +1,7 @@
 import { lazy, Suspense, useRef } from 'react';
 import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons';
-import { CROSSHAIR } from '../data/crosshair';
+import { CROSSHAIR, POINTER_FINE } from '../data/crosshair';
+import useMediaQuery from '../hooks/useMediaQuery';
 import Icon from '../components/Icon';
 import SectionHead from './SectionHead';
 import { FEATURED, OTHER_PROJECTS, PROFILE } from '../data/content';
@@ -103,7 +104,9 @@ function ProjectCard({ project }) {
   );
 }
 
-export default function Projects({ crosshair = false }) {
+export default function Projects() {
+  // A media query é lida aqui, não no App: veja o comentário em App.jsx.
+  const crosshair = useMediaQuery(POINTER_FINE);
   // O canvas cobre só a grade de cards, não a seção inteira: menos memória em telas 2x.
   const zoneRef = useRef(null);
   return (
