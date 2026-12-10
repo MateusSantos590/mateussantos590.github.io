@@ -1,6 +1,7 @@
 import { lazy, Suspense, useRef } from 'react';
 import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons';
-import { CROSSHAIR } from '../data/crosshair';
+import { CROSSHAIR, POINTER_FINE } from '../data/crosshair';
+import useMediaQuery from '../hooks/useMediaQuery';
 import Icon from '../components/Icon';
 import SectionHead from './SectionHead';
 import { FEATURED, OTHER_PROJECTS, PROFILE } from '../data/content';
@@ -10,21 +11,6 @@ const Crosshair = lazy(() => import('../components/reactbits/Crosshair'));
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
 function Extra({ project }) {
-  if (project.metrics) {
-    return (
-      <ul className="metrics" aria-label="Resultados medidos">
-        {project.metrics.map(m => (
-          <li key={m.label}>
-            <b>
-              {m.n}
-              {m.unit ? <small>{m.unit}</small> : null}
-            </b>
-            <span>{m.label}</span>
-          </li>
-        ))}
-      </ul>
-    );
-  }
   if (project.image) {
     const { avif, webp, jpg, w, h, alt } = project.image;
     // Card tem ~340px no desktop (3 colunas) e quase a largura da tela abaixo de 1025px.
@@ -103,7 +89,9 @@ function ProjectCard({ project }) {
   );
 }
 
-export default function Projects({ crosshair = false }) {
+export default function Projects() {
+  // A media query é lida aqui, não no App: veja o comentário em App.jsx.
+  const crosshair = useMediaQuery(POINTER_FINE);
   // O canvas cobre só a grade de cards, não a seção inteira: menos memória em telas 2x.
   const zoneRef = useRef(null);
   return (

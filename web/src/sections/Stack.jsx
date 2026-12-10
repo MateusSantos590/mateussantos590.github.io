@@ -26,7 +26,9 @@ export default function Stack() {
         {SKILLS.map((group, i) => (
           <section key={group.domain} className="card skill" aria-labelledby={`skill-${i}`} data-reveal>
             <h3 id={`skill-${i}`}>
-              <span className="label-tag num">{String(i + 1).padStart(2, '0')}</span>
+              <span className="label-tag num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
               {group.domain}
             </h3>
             <ul className="tags">

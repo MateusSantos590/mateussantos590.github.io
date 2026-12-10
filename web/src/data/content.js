@@ -21,10 +21,8 @@ export const PROFILE = {
 };
 
 export const PROOF = [
-  { n: '7/7', label: 'problemas resolvidos e testados num caso real' },
   { n: '32', label: 'guias de troubleshooting publicados no GitHub' },
-  { n: '158', unit: 'h', label: 'de cursos com certificado verificável' },
-  { n: '5', label: 'pequenos negócios atendidos como freelancer' }
+  { n: '158', unit: 'h', label: 'de cursos com certificado verificável' }
 ];
 
 export const TOOLS = ['Python', 'SQL', 'Power BI', 'Excel', 'n8n', 'Git'];
@@ -39,32 +37,10 @@ export const METHOD = [
   { t: 'Documentar', p: 'Registro causa e solução para que o próximo atendimento seja mais rápido.' }
 ];
 
-const CASE_URL = 'https://mateussantos590.github.io/base-troubleshooting/casos-reais/auditoria-barbearia/';
-
 export const FEATURED = [
   {
-    id: 'barbearia',
-    num: '01',
-    cat: 'Suporte de TI · Caso real',
-    title: 'Auditoria de TI numa barbearia',
-    problem: 'Negócio de 4 pessoas, nenhuma de TI: Wi-Fi fraco, mesma senha em tudo, câmeras abertas para a internet e nenhuma cópia dos dados.',
-    solution: 'Duas visitas, 10 horas. Roteador reposicionado, três redes separadas, verificação em duas etapas, backup diário na nuvem e semanal em pendrive.',
-    result: 'Sete falhas corrigidas, cada uma testada na frente do dono. Cliente anônimo, com publicação autorizada por escrito.',
-    stack: ['Redes', 'Segurança', 'Backup', 'CIS Controls v8', 'NIST CSF 2.0'],
-    metrics: [
-      { n: '6→52', unit: 'Mbps', label: 'internet no fundo da loja' },
-      { n: '3', unit: 'min', label: 'para recuperar um arquivo apagado' },
-      { n: '9', unit: '', label: 'aparelhos na rede (o dono citou 3)' },
-      { n: '6/6', unit: '', label: 'contas críticas com 2 etapas' }
-    ],
-    links: [
-      { label: 'Ler o case completo', href: CASE_URL, primary: true },
-      { label: 'Documentos no GitHub', href: 'https://github.com/MateusSantos590/base-troubleshooting/tree/main/casos-reais/auditoria-barbearia' }
-    ]
-  },
-  {
     id: 'troubleshooting',
-    num: '02',
+    num: '01',
     cat: 'Suporte de TI · Documentação',
     title: 'Base de troubleshooting N1',
     problem: 'No Help Desk, o mesmo chamado volta várias vezes e cada atendente resolve de um jeito.',
@@ -75,7 +51,7 @@ export const FEATURED = [
   },
   {
     id: 'sentimento',
-    num: '03',
+    num: '02',
     cat: 'IA aplicada · Web app',
     title: 'Detector de sentimento',
     problem: 'Ler avaliações de clientes uma por uma não escala.',
@@ -97,7 +73,7 @@ export const FEATURED = [
   },
   {
     id: 'enem',
-    num: '04',
+    num: '03',
     cat: 'Análise de Dados',
     title: 'Desigualdade educacional no ENEM 2023',
     problem: 'Como a renda familiar se relaciona com o desempenho no ENEM? A pergunta serviria para orientar a distribuição de bolsas de uma edtech.',
@@ -106,21 +82,6 @@ export const FEATURED = [
     stack: ['Python', 'Pandas', 'Microdados INEP'],
     links: [{ label: 'Ver no GitHub', href: 'https://github.com/MateusSantos590/Projeto_analise_dados-desigualdade_educacional_no_brasil_ENEM23', primary: true }]
   },
-  {
-    id: 'web',
-    num: '05',
-    cat: 'Desenvolvimento Web',
-    title: 'Landing pages para pequenos negócios',
-    problem: 'Negócio de bairro sem site perde cliente que procura no celular.',
-    solution: 'Páginas de apresentação responsivas, feitas para o celular e publicadas na Vercel.',
-    result: 'Três páginas no ar: uma barbearia, uma adega e uma ótica.',
-    stack: ['Front-end', 'Responsivo', 'Vercel'],
-    links: [
-      { label: 'Barbearia', href: 'https://arapuka-barber.vercel.app', primary: true },
-      { label: 'Adega', href: 'https://landing-page-adegadoale.vercel.app' },
-      { label: 'Ótica', href: 'https://optica-style.vercel.app' }
-    ]
-  }
 ];
 
 export const OTHER_PROJECTS = [
@@ -130,11 +91,10 @@ export const OTHER_PROJECTS = [
 
 export const ABOUT = [
   'Sou apaixonado por tecnologia, e o que me trouxe para a área foi a vontade de aprender coisas novas todos os dias.',
-  'Meus primos foram os primeiros a me incentivar a transformar esse interesse em carreira. Hoje curso ADS na UNG e atendo pequenos negócios como freelancer, onde pratico o que mais gosto: ouvir, organizar e resolver.'
+  'Meus primos foram os primeiros a me incentivar a transformar esse interesse em carreira. Hoje curso ADS na UNG e o que mais gosto de fazer é ouvir, organizar e resolver.'
 ];
 
 export const TIMELINE = [
-  { when: 'Ago 2025 – hoje', t: 'Freelancer na NexaData Insights', p: 'Atendo cinco pequenos negócios: identifico necessidades, explico soluções em linguagem acessível e acompanho as demandas nos prazos combinados.' },
   { when: 'Mar – jul 2026', t: 'Suporte de TI na IZATEC', p: 'Suporte a alunos em uma plataforma de aulas de programação e criação de conteúdos sobre Java e Python.' },
   { when: '2025 – 2027', t: 'Análise e Desenvolvimento de Sistemas, UNG', p: 'Tecnólogo EAD, cursando, com conclusão prevista para 2027.' }
 ];
