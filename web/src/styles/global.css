@@ -162,6 +162,12 @@ time,
   border: 1px solid var(--border-strong);
   border-radius: 4px;
   color: var(--text-primary);
+  /* Tipografia própria: fora de .label (ex.: passos do método) a etiqueta herdava o corpo de 17px e estourava a caixa. */
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
 }
 
